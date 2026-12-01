@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CalendarHeart, Gift, MessageCircleHeart, ShoppingBag } from "lucide-react";
 import { useChatAI } from "../../../context/ChatAIContext";
-import visuel from "../../../public/images/site/hero-sante-sexuelle-portrait.webp";
+import visuel from "../../../public/images/site/hero-entre-de-bonnes-mains.webp";
 
 // Hero de la vitrine, version éditoriale (26/11/2026, deuxième version à la demande de l'utilisateur :
 // « un truc de haut gamme »). Retirés : étiquettes flottantes, collage de deux photos, pastille.
@@ -15,6 +15,8 @@ import visuel from "../../../public/images/site/hero-sante-sexuelle-portrait.web
 // L'ancien hero « De la première question à la prise en charge » reste dans components/Hero.tsx.
 // 27/11/2026 : boutons de même hauteur, services en bloc 2 × 2 ; visuel « Des questions sur ta santé sexuelle ? »
 // fourni par l'utilisateur (hero-sante-sexuelle-portrait.webp), plein cadre comme la photo d'origine.
+// 01/12/2026 : titre « Ta santé sexuelle, entre de bonnes mains » (choisi par l'utilisateur), bulle « nouveau ! » retirée
+// (hero-entre-de-bonnes-mains.webp, script videos-promo/demo/titre-affiche.py). En attente : tenue de sage-femme.
 const MDiv = motion.div as unknown as React.FC<any>;
 const MSpan = motion.span as unknown as React.FC<any>;
 const ease = [0.16, 1, 0.3, 1];
@@ -59,7 +61,7 @@ export default function HeroVitrine() {
                     transition={{ duration: 1.6, ease, delay: 0.1 }}
                 >
                     {/* Pas de zoom d'entrée (net dès l'affichage) ; qualité maximale pour le texte de l'affiche */}
-                    <Image src={visuel} alt="Des questions sur ta santé sexuelle ? Une conseillère E.doto family te répond." fill priority quality={95}
+                    <Image src={visuel} alt="Ta santé sexuelle, entre de bonnes mains : une conseillère E.doto family au casque, prête à te répondre." fill priority quality={95}
                         sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-top" />
                 </MDiv>
 
