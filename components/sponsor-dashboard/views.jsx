@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Megaphone, Wallet, Package, Target, ArrowLeft, Download, Send, Loader2, TrendingUp, CalendarClock, Clock } from "lucide-react";
+import { Megaphone, Wallet, Package, Target, ArrowLeft, Download, Send, Loader2, TrendingUp, CalendarClock, Clock, FileText } from "lucide-react";
 import toast from "react-hot-toast";
 import { api, dateOnly, dateTime, fcfa, qs, token, API } from "../pickup-dashboard/api";
 import { Badge, Card, Empty, ErrorBox, SectionTitle, Skeleton, StatCard, Tabs } from "../pickup-dashboard/ui";
@@ -197,7 +197,14 @@ export function CampaignView({ id, onBack, onExportsChanged }) {
                     </div>
                     <p className="text-sm text-[#6B655D] mt-2">{c.cities.join(", ") || "Ville non renseignée"} · du {dateOnly(`${c.date_start}T12:00:00Z`)} au {c.date_end ? dateOnly(`${c.date_end}T12:00:00Z`) : "date de fin non définie"} · votre contribution : {fcfa(c.contribution)}</p>
                 </div>
-                <ExportAction c={c} busy={busy} onRequest={requestExport} />
+                <div className="flex flex-col items-start gap-3 lg:items-end">
+                    <ExportAction c={c} busy={busy} onRequest={requestExport} />
+                    {/* Rapport d'impact (01/12/2026) : données agrégées, imprimable ou enregistrable en PDF */}
+                    <a href={`/sponsor/rapport/${c.id}`} target="_blank" rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl border border-[#E6E2DC] text-sm font-medium text-[#1A1814] hover:border-[#1A1814]">
+                        <FileText size={16} /> Rapport d’impact
+                    </a>
+                </div>
             </Card>
 
             <div className="dash-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -245,6 +252,14 @@ export function CampaignView({ id, onBack, onExportsChanged }) {
                 <Card className="p-6"><h2 className="font-serif text-lg text-[#1A1814] mb-1">Par ville</h2><p className="text-xs text-[#8A837A] mb-4">Retirés / inscrits</p>{data.by_city.length ? <HBars rows={data.by_city} /> : <Empty title="Aucun inscrit" />}</Card>
                 <Card className="p-6"><h2 className="font-serif text-lg text-[#1A1814] mb-1">Par point de retrait</h2><p className="text-xs text-[#8A837A] mb-4">Retirés / inscrits</p>{data.by_pickup_point.length ? <HBars rows={data.by_pickup_point} /> : <Empty title="Aucun inscrit" />}</Card>
             </div>
+
+            {/* Sexe et tranche d'âge (01/12/2026) : comptes seulement, âge au jour de l'inscription */}
+            {(data.by_sex || data.by_age) && (
+                <div className="dash-stagger grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <Card className="p-6"><h2 className="font-serif text-lg text-[#1A1814] mb-1">Par sexe</h2><p className="text-xs text-[#8A837A] mb-4">Retirés / inscrits</p>{i.registrations ? <HBars rows={data.by_sex || []} /> : <Empty title="Aucun inscrit" />}</Card>
+                    <Card className="p-6"><h2 className="font-serif text-lg text-[#1A1814] mb-1">Par tranche d’âge</h2><p className="text-xs text-[#8A837A] mb-4">Retirés / inscrits, âge au jour de l’inscription</p>{i.registrations ? <HBars rows={data.by_age || []} /> : <Empty title="Aucun inscrit" />}</Card>
+                </div>
+            )}
         </div>
     );
 }

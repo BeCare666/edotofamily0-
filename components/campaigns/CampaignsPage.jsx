@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { MapPin, Search, SlidersHorizontal, X, LocateFixed, Loader2, ArrowRight, Check } from "lucide-react";
 import { CampaignRequestFlow, kitSteps } from "./CampaignKit";
 import CampaignDetail, { Ring } from "./CampaignDetail";
+import CampaignSponsors from "./CampaignSponsors";
 import { STATUS, beninDay, daysUntil, endMoment, nf, shortDate, startMoment } from "./campaignUtils";
 import { BENIN_CITIES, detectCity, normCity, saveCity, savedCity } from "../../lib/beninCities";
 import { deviceMarks } from "../../lib/deviceIdentity";
@@ -93,6 +94,7 @@ function CampaignCard({ c, myCity, registration, onOpen, onRequest, index }) {
                     <p className="mt-1 flex items-center gap-1.5 text-[13px] text-[#77716B]">
                         <MapPin size={13} strokeWidth={1.8} /> {(c.cities || []).join(" · ") || c.location || "Ville non renseignée"}
                     </p>
+                    <CampaignSponsors sponsors={c.sponsors} compact />
                 </div>
             </button>
 

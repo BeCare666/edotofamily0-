@@ -26,6 +26,8 @@ export default function SponsorSignup() {
     const [v, setV] = useState({ organization: "", contact_name: "", phone: "", email: "", password: "", confirm: "" });
     const [touched, setTouched] = useState(false);
     const [accepted, setAccepted] = useState(false);
+    // Nom et logo sur les campagnes (01/12/2026) : case cochée par défaut
+    const [showPublicly, setShowPublicly] = useState(true);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState(null);
     const [done, setDone] = useState(null);
@@ -52,7 +54,7 @@ export default function SponsorSignup() {
         try {
             const res = await api("sponsor-signup", {
                 method: "POST",
-                body: JSON.stringify({ organization: v.organization.trim(), contact_name: v.contact_name.trim(), phone: v.phone, email: v.email.trim(), password: v.password, consent: accepted }),
+                body: JSON.stringify({ organization: v.organization.trim(), contact_name: v.contact_name.trim(), phone: v.phone, email: v.email.trim(), password: v.password, consent: accepted, show_publicly: showPublicly }),
             });
             setDone(res);
             // Connexion directe avec le compte créé, puis ouverture des demandes de campagne
@@ -120,6 +122,13 @@ export default function SponsorSignup() {
                             <AuthField id="email" label="E-mail professionnel" icon={Mail} type="email" value={v.email} onChange={set("email")} inputMode="email" autoComplete="email" error={err("email")} />
                             <PasswordField id="password" label="Mot de passe" icon={Lock} value={v.password} onChange={set("password")} autoComplete="new-password" placeholder="••••••••" showRules error={err("password")} />
                             <PasswordField id="confirm" label="Confirmer le mot de passe" icon={Lock} value={v.confirm} onChange={set("confirm")} autoComplete="new-password" placeholder="••••••••" error={(touched || v.confirm) ? errors.confirm : ""} />
+                            <div className="flex items-start gap-2.5 text-sm text-[#57524B]">
+                                <input type="checkbox" id="sponsor-show-publicly" checked={showPublicly} onChange={(e) => setShowPublicly(e.target.checked)}
+                                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#C2185B]" />
+                                <label htmlFor="sponsor-show-publicly" className="cursor-pointer">
+                                    Afficher le nom et le logo de mon organisation sur les campagnes que je soutiens (modifiable à tout moment dans mon espace).
+                                </label>
+                            </div>
                             <ConsentField id="sponsor-consent" checked={accepted} onChange={setAccepted} />
                             <AuthAlert type="error" message={error} />
                             <AuthSubmit loading={busy} disabled={!accepted}>Créer mon espace sponsor</AuthSubmit>

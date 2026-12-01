@@ -6,7 +6,7 @@ import Reveal from "./Reveal";
 // Section « Nos partenaires » (15/10/2026) : les partenaires qui accompagnent techniquement et
 // financièrement la plateforme. Logos officiels (Wikimedia Commons, domaine public / CC BY-SA),
 // non modifiés. Aucun logo officiel vérifié pour l'ambassade : nom écrit, sans logo inventé.
-const PARTNERS: { name: string; full: string; logo?: string; logoClass?: string }[] = [
+export const PARTNERS: { name: string; full: string; logo?: string; logoClass?: string }[] = [
     { name: "UNFPA", full: "Fonds des Nations Unies pour la population", logo: "/partners/unfpa.svg", logoClass: "h-14 sm:h-16" },
     { name: "PNUD", full: "Programme des Nations Unies pour le développement", logo: "/partners/pnud.svg", logoClass: "h-20 sm:h-24" },
     { name: "UNCDF", full: "Fonds d’équipement des Nations Unies", logo: "/partners/uncdf.png", logoClass: "h-20 sm:h-24" },
@@ -48,7 +48,7 @@ export default function Partners() {
 
                 <Reveal className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="max-w-xl text-[15px] leading-[1.7] text-[#6B645D]">Votre organisation souhaite financer une campagne de distribution de kits et en suivre l’impact en temps réel ?</p>
-                    <Link href="/sponsor/inscription" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#161412] px-6 py-3 text-[14px] text-[#161412] transition-colors duration-300 hover:bg-[#161412] hover:text-white">
+                    <Link href="/sponsors" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#161412] px-6 py-3 text-[14px] text-[#161412] transition-colors duration-300 hover:bg-[#161412] hover:text-white">
                         Devenir sponsor
                     </Link>
                 </Reveal>

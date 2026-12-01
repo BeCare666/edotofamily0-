@@ -9,6 +9,7 @@ import { Badge, Card, Empty, ErrorBox, SectionTitle, Skeleton } from "../pickup-
 import { BENIN_CITIES } from "../../lib/beninCities";
 import { Chips, DateField, Field, FilterPanel, SearchField, SelectField, dateFr, useFilterState } from "./filters";
 import ProfilePhoto from "../profile/ProfilePhoto";
+import SponsorVisibility from "./SponsorVisibility";
 import { useAuthContext } from "../../context/AuthContext";
 import { authService } from "../../services/authService";
 import { nameError, nameInput, phoneError, phoneInput } from "../../lib/fieldRules";
@@ -312,6 +313,7 @@ export function ProfileView({ sponsor, onSaved }) {
             <Card className="p-6 sm:p-8">
                 <ProfilePhoto user={{ name: sponsor?.name, profile: auth.user?.profile }} onChange={async () => { try { auth.setUser?.(await authService.me()); } catch { } }} />
             </Card>
+            {sponsor && <SponsorVisibility key={sponsor.id} sponsor={sponsor} onChanged={onSaved} />}
             <Card className="p-6 sm:p-8">
                 <dl className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 gap-5 text-sm">
                     <div><dt className="text-xs text-[#8A837A]">Organisation</dt><dd className="text-[#1A1814] mt-1">{sponsor?.name}</dd></div>

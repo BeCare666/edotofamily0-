@@ -44,7 +44,7 @@ export default function MyApp({ Component, pageProps }) {
     pathname === "/register" ||
     pathname === "/devenir-point-de-retrait" ||
     pathname === "/pickup-dashboard" || // le dashboard a sa propre barre latérale, son en-tête et son pied de page
-    pathname.startsWith("/sponsor") || // espace sponsor : même principe
+    pathname === "/sponsor" || pathname.startsWith("/sponsor/") || // espace sponsor : même principe (la page publique /sponsors garde l’en-tête, 01/12/2026)
     // Téléconsultation (19/10/2026) : espaces jeune, médecin, centre ; activation ; dossier ; code QR
     pathname === "/mon-espace" ||
     // Détail d'une commande : dans le dashboard jeune, sans en-tête ni pied de page du site (30/10/2026)

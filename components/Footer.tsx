@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({ changeView }) => {
                         <div>
                             <h4 className="font-semibold text-slate-900 mb-6">Rejoindre le réseau</h4>
                             <ul className="space-y-3 text-sm text-slate-600">
-                                <li><button onClick={() => router.push("/sponsor/inscription")} className="hover:text-pink-500 transition">Financer une campagne</button></li>
+                                <li><button onClick={() => router.push("/sponsors")} className="hover:text-pink-500 transition">Financer une campagne</button></li>
                                 <li><button onClick={() => router.push("/devenir-point-de-retrait")} className="hover:text-pink-500 transition">Devenir point de retrait</button></li>
                                 <li><button onClick={() => router.push("/contact")} className="hover:text-pink-500 transition">Professionnel de santé</button></li>
                                 <li><button onClick={() => router.push("/about")} className="hover:text-pink-500 transition">Qui sommes-nous</button></li>

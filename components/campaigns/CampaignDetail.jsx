@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { X, Loader2, Navigation } from "lucide-react";
 import { CumulativeLines, Funnel, HBars, useAnimateIn } from "../dashboard-ui/charts";
 import { KitStepsTracker } from "./CampaignKit";
+import CampaignSponsors from "./CampaignSponsors";
 import { INK, ROSE, STATUS, endMoment, longDate, nf, startMoment } from "./campaignUtils";
 
 const API = process.env.NEXT_PUBLIC_REST_API_ENDPOINT;
@@ -177,6 +178,13 @@ export default function CampaignDetail({ campaign, registration, myCity, onClose
                     {campaign.description && (
                         <Section title="La campagne">
                             <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#3A3632]">{campaign.description}</p>
+                        </Section>
+                    )}
+
+                    {/* Sponsors visibles, classés par montant (01/12/2026) */}
+                    {campaign.sponsors?.length > 0 && (
+                        <Section title="Avec le soutien de">
+                            <CampaignSponsors sponsors={campaign.sponsors} />
                         </Section>
                     )}
 
