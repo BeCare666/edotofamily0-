@@ -10,6 +10,8 @@ import visuel from "../../../public/images/site/hero-entre-de-bonnes-mains.webp"
 // 02/12/2026 : sur ordinateur, même affiche sans le titre ni le bandeau crème vide du haut (image coupée juste au-dessus de la vague,
 // le grand titre du site est déjà à gauche) ; sur téléphone, avec le titre.
 import visuelOrdinateur from "../../../public/images/site/hero-entre-de-bonnes-mains-ordinateur.webp";
+// 02/12/2026 : chaque image remplaçable par le super admin (admin → Paramètres → Image d'accueil) ; vide = image ci-dessus.
+import { useSiteHero } from "../../../lib/siteHero";
 
 // Hero de la vitrine, version éditoriale (26/11/2026, deuxième version à la demande de l'utilisateur :
 // « un truc de haut gamme »). Retirés : étiquettes flottantes, collage de deux photos, pastille.
@@ -38,10 +40,15 @@ const SERVICES: Service[] = [
 
 const ALT_VISUEL = "Ta santé sexuelle, entre de bonnes mains : une conseillère E.doto family au casque, prête à te répondre.";
 const COMMUN = { alt: ALT_VISUEL, fill: true, priority: true, quality: 95 } as const;
-const ordinateur = getImageProps({ ...COMMUN, src: visuelOrdinateur, sizes: "40vw" }).props;
-const telephone = getImageProps({ ...COMMUN, src: visuel, sizes: "100vw" }).props;
+const ORDINATEUR = getImageProps({ ...COMMUN, src: visuelOrdinateur, sizes: "40vw" }).props;
+const TELEPHONE = getImageProps({ ...COMMUN, src: visuel, sizes: "100vw" }).props;
 
 export default function HeroVitrine() {
+    const hero = useSiteHero() as { desktop_url: string | null; mobile_url: string | null };
+    // Image envoyée par l'admin : texte alternatif neutre (celui d'origine décrit l'affiche d'origine)
+    const PERSO = { ...COMMUN, alt: "E.doto family, santé sexuelle et reproductive des jeunes" };
+    const ordinateur = hero.desktop_url ? getImageProps({ ...PERSO, src: hero.desktop_url, sizes: "40vw" }).props : ORDINATEUR;
+    const telephone = hero.mobile_url ? getImageProps({ ...PERSO, src: hero.mobile_url, sizes: "100vw" }).props : TELEPHONE;
     const router = useRouter();
     const ref = useRef<HTMLElement>(null);
     const reduce = useReducedMotion();
