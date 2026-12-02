@@ -7,7 +7,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowRight, ArrowUpRight, CalendarHeart, Gift, MessageCircleHeart, ShoppingBag } from "lucide-react";
 import { useChatAI } from "../../../context/ChatAIContext";
 import visuel from "../../../public/images/site/hero-entre-de-bonnes-mains.webp";
-// 02/12/2026 : sur ordinateur, même affiche sans le titre (le grand titre du site est déjà à gauche) ; sur téléphone, avec le titre.
+// 02/12/2026 : sur ordinateur, même affiche sans le titre ni le bandeau crème vide du haut (image coupée juste au-dessus de la vague,
+// le grand titre du site est déjà à gauche) ; sur téléphone, avec le titre.
 import visuelOrdinateur from "../../../public/images/site/hero-entre-de-bonnes-mains-ordinateur.webp";
 
 // Hero de la vitrine, version éditoriale (26/11/2026, deuxième version à la demande de l'utilisateur :
