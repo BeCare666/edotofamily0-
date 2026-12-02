@@ -16,7 +16,8 @@ import visuel from "../../../public/images/site/hero-entre-de-bonnes-mains.webp"
 // 27/11/2026 : boutons de même hauteur, services en bloc 2 × 2 ; visuel « Des questions sur ta santé sexuelle ? »
 // fourni par l'utilisateur (hero-sante-sexuelle-portrait.webp), plein cadre comme la photo d'origine.
 // 01/12/2026 : titre « Ta santé sexuelle, entre de bonnes mains » (choisi par l'utilisateur), bulle « nouveau ! » retirée
-// (hero-entre-de-bonnes-mains.webp, script videos-promo/demo/titre-affiche.py). En attente : tenue de sage-femme.
+// (hero-entre-de-bonnes-mains.webp, script videos-promo/demo/titre-affiche.py). 02/12/2026 : bleu nuit remplacé par les couleurs
+// du site (bandeaux crème, rose #B8336A, titre noir), format 2:3 gardé. En attente : tenue de sage-femme.
 const MDiv = motion.div as unknown as React.FC<any>;
 const MSpan = motion.span as unknown as React.FC<any>;
 const ease = [0.16, 1, 0.3, 1];
