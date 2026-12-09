@@ -70,7 +70,8 @@ Les pièces que la loi oblige à garder plus longtemps (factures, paiements) son
     },
     {
       title: "Destinataires et sous-traitants",
-      text: `Les données ne sont jamais vendues. Seules les personnes habilitées y accèdent : l'équipe E.doto family, et pour un dossier de santé, le médecin et le centre concernés (chaque ouverture d'un dossier est enregistrée).
+      // 09/12/2026 : accès de l'équipe par domaine ; les demandes de contraception sont lues par la personne santé de l'équipe
+      text: `Les données ne sont jamais vendues. Seules les personnes habilitées y accèdent : l'équipe E.doto family, chacun selon les accès que lui donne le responsable du traitement. Pour un dossier de santé : le médecin et le centre concernés, et pour une demande de contraception, la personne de l'équipe chargée de son suivi, tenue à la confidentialité. Chaque ouverture d'un dossier de santé est enregistrée.
 Prestataires techniques, agissant comme sous-traitants :
 - LWS : nom de domaine edotofamily.com ;
 - Vercel : hébergement du site et de l'administration ;
